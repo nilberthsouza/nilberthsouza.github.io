@@ -1,329 +1,478 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="google-adsense-account" content="ca-pub-6260088122840241">
-  <title>Calculadoras de Apostas & Poker</title>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260088122840241"
-     crossorigin="anonymous"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Animated background particles */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: 
-        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
-      animation: float 20s ease-in-out infinite;
-      z-index: -1;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-20px); }
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 60px;
-      animation: fadeInDown 1s ease-out;
-    }
-
-    .main-title {
-      font-size: 3.5rem;
-      font-weight: bold;
-      color: white;
-      text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
-      margin-bottom: 15px;
-      background: linear-gradient(45deg, #fff, #e0e7ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .subtitle {
-      font-size: 1.3rem;
-      color: rgba(255,255,255,0.9);
-      font-weight: 300;
-      text-shadow: 1px 2px 4px rgba(0,0,0,0.2);
-    }
-
-    .sections-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-      gap: 40px;
-      margin-bottom: 60px;
-    }
-
-    .section {
-      background: rgba(255,255,255,0.95);
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      animation: fadeInUp 1s ease-out;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .section:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
-    }
-
-    .sports-betting {
-      border-left: 6px solid #2563eb;
-    }
-
-    .poker-section {
-      border-left: 6px solid #dc2626;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 25px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .sports-betting .section-title {
-      color: #2563eb;
-    }
-
-    .poker-section .section-title {
-      color: #dc2626;
-    }
-
-    .section-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: white;
-    }
-
-    .sports-betting .section-icon {
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    }
-
-    .poker-section .section-icon {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-    }
-
-    .button-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 15px;
-    }
-
-    .calc-button {
-      display: block;
-      text-align: center;
-      padding: 18px 25px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 1rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-
-    .calc-button::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: left 0.5s;
-    }
-
-    .calc-button:hover::before {
-      left: 100%;
-    }
-
-    .sports-betting .calc-button {
-      background: linear-gradient(135deg, #3b82f6, #1e40af);
-      color: white;
-    }
-
-    .sports-betting .calc-button:hover {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
-    }
-
-    .poker-section .calc-button {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: white;
-    }
-
-    .poker-section .calc-button:hover {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
-    }
-
-    .footer {
-      text-align: center;
-      padding: 30px;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 15px;
-      margin-top: 40px;
-      animation: fadeIn 1.5s ease-out;
-    }
-
-    .footer-text {
-      color: white;
-      font-size: 1.1rem;
-      font-weight: 500;
-      text-shadow: 1px 2px 4px rgba(0,0,0,0.3);
-    }
-
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* Responsive design */
-    @media (max-width: 768px) {
-      .sections-container {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-      
-      .section {
-        padding: 30px 25px;
-      }
-      
-      .main-title {
-        font-size: 2.5rem;
-      }
-      
-      .button-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .container {
-        padding: 20px 15px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .main-title {
-        font-size: 2rem;
-      }
-      
-      .section-title {
-        font-size: 1.5rem;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokerAcademy - Treinador Interativo para Iniciantes</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="Aprenda matemática do poker, pot odds, outs, textura de bordo e CBET com o PokerAcademy. Treinos práticos e interativos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <h1 class="main-title">Calculadoras Profissionais</h1>
-      <p class="subtitle">Ferramentas avançadas para apostas esportivas e poker</p>
-    </header>
 
-    <div class="sections-container">
-      <!-- Seção de Apostas Esportivas em Azul -->
-      <section class="section sports-betting">
-        <h2 class="section-title">
-          <div class="section-icon">⚽</div>
-          Apostas Esportivas
-        </h2>
-        <div class="button-grid">
-          <a class="calc-button" href="poisson_calculator.html">📊 Calculadora de Poisson</a>
-          <a class="calc-button" href="dutching_calculator.html">💰 Calculadora Dutching</a>
-          <a class="calc-button" href="football_probability_app.html">⚽ Probabilidade Futebol</a>
-          <a class="calc-button" href="arbitrage_calculator.html">🎯 Arbitragem - 3 Resultados</a>
-          <a class="calc-button" href="arbitrage_calculator_2way.html">🎯 Arbitragem - 2 Resultados</a>
-          <a class="calc-button" href="stradle.html">🥅 Stradle (Gols)</a>
-          <a class="calc-button" href="collar_calculator.html">🎲 Collar (Gols)</a>
-          <a class="calc-button" href="football_betting_app.html">📈 Calculadora de Múltiplas</a>
-        </div>
-      </section>
-
-      <!-- Seção de Poker em Vermelho -->
-      <section class="section poker-section">
-        <h2 class="section-title">
-          <div class="section-icon">♠️</div>
-          Poker & Jogos
-        </h2>
-        <div class="button-grid">
-          <a class="calc-button" href="poker_stack_trainer.html">💵 Poker Stack Trainer</a>
-          <a class="calc-button" href="poker-outs-trainer.html">🎴 Poker Outs Trainer</a>
-          <a class="calc-button" href="poker_outs_app.html">📱 Poker Outs App</a>
-          <a class="calc-button" href="poker_ev_trainer.html">📊 Poker EV Trainer</a>
-          <a class="calc-button" href="poker-analyzer.html">🔍 Poker Analyzer</a>
-          <a class="calc-button" href="dominance.html">👑 Dominance</a>
-          <a class="calc-button" href="poker_range_app.html">Ranges</a>
-        </div>
-      </section>
+  <!-- Sidebar / Navegação -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <span>PokerAcademy</span>
     </div>
 
-    <footer class="footer">
-      <p class="footer-text">🚀 Powered by Nilberth - Desenvolvido com excelência</p>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-target="dashboard" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-target="training-1" id="nav-t1">
+        <span class="nav-badge">1</span>
+        Outs Trainer
+      </button>
+      <button class="nav-item" data-target="training-2" id="nav-t2">
+        <span class="nav-badge">2</span>
+        Cenários e Probs
+      </button>
+      <button class="nav-item" data-target="training-3" id="nav-t3">
+        <span class="nav-badge">3</span>
+        Pot Odds & EV
+      </button>
+      <button class="nav-item" data-target="training-4" id="nav-t4">
+        <span class="nav-badge">4</span>
+        Textura do Bordo
+      </button>
+      <button class="nav-item" data-target="training-5" id="nav-t5">
+        <span class="nav-badge">5</span>
+        Treino de CBET
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="theme-toggle-btn" aria-label="Alternar tema escuro/claro">
+        <span class="sun-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </span>
+        <span class="moon-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span id="theme-text">Tema Claro</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Container Principal -->
+  <main class="main-content">
+    <header class="main-header">
+      <div class="header-info">
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1 id="page-title">Dashboard</h1>
+      </div>
+      <div class="user-stats-summary">
+        <div class="stat-mini">
+          <span class="stat-label">Precisão</span>
+          <span class="stat-value" id="stats-accuracy-top">0%</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-label">Sequência</span>
+          <span class="stat-value" id="stats-streak-top">🔥 0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Áreas das Páginas SPA -->
+
+    <!-- 0. DASHBOARD -->
+    <section class="spa-section active" id="sec-dashboard">
+      <div class="welcome-card">
+        <div class="welcome-text">
+          <h2>Bem-vindo à sua jornada no Poker!</h2>
+          <p>Domine a matemática, estude texturas e compreenda o valor esperado (+EV) e cbet com o nosso portal de simulações em tempo real.</p>
+        </div>
+        <div class="welcome-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+      </div>
+
+      <!-- Grid de Estatísticas Gerais -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total de Exercícios</h3>
+          <div class="stat-num" id="stats-total-played">0</div>
+          <p class="stat-sub">Mãos resolvidas</p>
+        </div>
+        <div class="stat-card">
+          <h3>Respostas Corretas</h3>
+          <div class="stat-num correct" id="stats-correct-played">0</div>
+          <p class="stat-sub">Gabaritadas</p>
+        </div>
+        <div class="stat-card font-highlight">
+          <h3>Taxa de Acerto</h3>
+          <div class="stat-num" id="stats-accuracy">0%</div>
+          <p class="stat-sub">Média geral</p>
+        </div>
+        <div class="stat-card">
+          <h3>Recorde de Streak</h3>
+          <div class="stat-num streak-color" id="stats-best-streak">0</div>
+          <p class="stat-sub">Mãos consecutivas</p>
+        </div>
+      </div>
+
+      <h3 class="section-subtitle">Selecione um Treino</h3>
+
+      <!-- Grid de Treinos -->
+      <div class="trainings-grid">
+        <!-- Card Treino 1 -->
+        <div class="training-card" data-target="training-1">
+          <div class="card-icon">1</div>
+          <h4>Poker Outs Trainer</h4>
+          <p>Calcule quantas cartas restantes no baralho podem completar sua combinação vencedora.</p>
+          <button class="btn btn-secondary">Iniciar</button>
+        </div>
+        <!-- Card Treino 2 -->
+        <div class="training-card" data-target="training-2">
+          <div class="card-icon">2</div>
+          <h4>Cenários e Probabilidades</h4>
+          <p>Identifique os draws clássicos e escolha a probabilidade exata correspondente no Flop ou Turn.</p>
+          <button class="btn btn-secondary">Iniciar</button>
+        </div>
+        <!-- Card Treino 3 -->
+        <div class="training-card" data-target="training-3">
+          <div class="card-icon">3</div>
+          <h4>Pot Odds & EV</h4>
+          <p>Aprenda a balancear o risco do call com a probabilidade de vitória e tome decisões lucrativas (+EV).</p>
+          <button class="btn btn-secondary">Iniciar</button>
+        </div>
+        <!-- Card Treino 4 -->
+        <div class="training-card" data-target="training-4">
+          <div class="card-icon">4</div>
+          <h4>Textura do Bordo</h4>
+          <p>Classifique a mesa (Molhada, Seca, Pareada, Rainbow) para definir a melhor estratégia.</p>
+          <button class="btn btn-secondary">Iniciar</button>
+        </div>
+        <!-- Card Treino 5 -->
+        <div class="training-card" data-target="training-5">
+          <div class="card-icon">5</div>
+          <h4>Continuation Bet (CBET)</h4>
+          <p>Decida quando apostar como agressor pré-flop, escolhendo os tamanhos ideais (ou check).</p>
+          <button class="btn btn-secondary">Iniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. TREINAMENTO 1: POKER OUTS TRAINER -->
+    <section class="spa-section" id="sec-training-1">
+      <div class="card-panel game-panel">
+        <div class="panel-header">
+          <h2>Outs Trainer</h2>
+          <span class="game-stage-badge" id="t1-stage-badge">FLOP</span>
+        </div>
+
+        <div class="poker-table-view">
+          <div class="table-label">Bordo (Mesa)</div>
+          <div class="cards-row" id="t1-board-cards">
+            <!-- Dinâmico -->
+          </div>
+          <div class="table-label mt-4">Sua Mão (Hero)</div>
+          <div class="cards-row" id="t1-hero-cards">
+            <!-- Dinâmico -->
+          </div>
+        </div>
+
+        <div class="game-action-panel">
+          <div class="input-instruction">Quantos outs você tem para melhorar sua mão?</div>
+          <div class="input-action-row">
+            <input type="number" id="t1-outs-input" placeholder="Ex: 9" min="0" max="47">
+            <button class="btn btn-primary" id="t1-check-btn">Verificar</button>
+          </div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="feedback-card hidden" id="t1-feedback">
+          <div class="feedback-status">
+            <span class="icon"></span>
+            <span class="title"></span>
+          </div>
+          <div class="feedback-explanation"></div>
+          <button class="btn btn-primary mt-4" id="t1-next-btn">Próxima Mão</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TREINAMENTO 2: OUTS & PROBABILIDADES -->
+    <section class="spa-section" id="sec-training-2">
+      <div class="card-panel game-panel">
+        <div class="panel-header">
+          <h2>Cenários e Probabilidades</h2>
+          <div class="mode-toggles">
+            <button class="btn-toggle active" id="t2-mode-standard">Padrão</button>
+            <button class="btn-toggle" id="t2-mode-inverse">Variação (Reverso)</button>
+          </div>
+        </div>
+
+        <!-- Modo Padrão: Mão -> Cenário (Dropdown) e Probabilidade (5 Caixas) -->
+        <div id="t2-standard-view">
+          <div class="poker-table-view">
+            <div class="table-label">Bordo (<span id="t2-stage-text">FLOP</span>)</div>
+            <div class="cards-row" id="t2-board-cards"></div>
+            <div class="table-label mt-4">Sua Mão</div>
+            <div class="cards-row" id="t2-hero-cards"></div>
+          </div>
+
+          <div class="game-action-panel mt-4">
+            <div class="form-group">
+              <label for="t2-scenario-select">Qual a possível melhor mão/cenário de draw com base nas suas cartas?</label>
+              <select id="t2-scenario-select" class="dropdown-style">
+                <option value="">-- Escolha um cenário --</option>
+                <option value="gutter">Gutter (Broca para sequência)</option>
+                <option value="overcards">Overcards (Duas cartas maiores que a mesa)</option>
+                <option value="oesd">Open-Ended Straight Draw (Sequência aberta)</option>
+                <option value="flush_draw">Flush Draw (Quatro cartas do mesmo naipe)</option>
+                <option value="combo_draw">Combo Draw (Flush Draw + Sequência aberta)</option>
+              </select>
+            </div>
+
+            <div class="input-instruction mt-4">Qual a probabilidade aproximada de completar até o River? (Escolha uma caixa)</div>
+            <div class="probs-grid" id="t2-probs-container">
+              <!-- Dinâmico com 5 botões de probabilidade -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Modo Reverso/Inverso: Probabilidade -> Cenários (Checkboxes) -->
+        <div id="t2-inverse-view" class="hidden">
+          <div class="prompt-box">
+            Dada a probabilidade de <strong class="text-accent" id="t2-inv-prob-display">36%</strong> no <strong id="t2-inv-stage-display">FLOP</strong>,
+            quais cenários da tabela correspondem a essa probabilidade?
+          </div>
+
+          <div class="game-action-panel mt-4">
+            <div class="checkbox-list" id="t2-inv-scenarios-container">
+              <label class="checkbox-item">
+                <input type="checkbox" name="t2-inv-scenario" value="gutter">
+                <span>Gutter (Broca para sequência - 4 Outs)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="t2-inv-scenario" value="overcards">
+                <span>Overcards (Duas cartas maiores - 6 Outs)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="t2-inv-scenario" value="oesd">
+                <span>Open-Ended Straight Draw (Sequência aberta - 8 Outs)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="t2-inv-scenario" value="flush_draw">
+                <span>Flush Draw (Quatro cartas do mesmo naipe - 9 Outs)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="t2-inv-scenario" value="combo_draw">
+                <span>Combo Draw (Flush + Sequência aberta - 15 Outs)</span>
+              </label>
+            </div>
+            <button class="btn btn-primary mt-4 w-full" id="t2-inv-submit-btn">Verificar Respostas</button>
+          </div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="feedback-card hidden" id="t2-feedback">
+          <div class="feedback-status">
+            <span class="icon"></span>
+            <span class="title"></span>
+          </div>
+          <div class="feedback-explanation"></div>
+          <button class="btn btn-primary mt-4" id="t2-next-btn">Próxima Rodada</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TREINAMENTO 3: POT ODDS & EV -->
+    <section class="spa-section" id="sec-training-3">
+      <div class="card-panel game-panel">
+        <div class="panel-header">
+          <h2>Pot Odds e +EV / -EV</h2>
+          <div class="mode-toggles">
+            <button class="btn-toggle active" id="t3-mode-easy">Modo Fácil (Easy)</button>
+            <button class="btn-toggle" id="t3-mode-hard">Modo Difícil (Hard)</button>
+          </div>
+        </div>
+
+        <div class="ev-game-split">
+          <!-- Vista do Pote/Mesa -->
+          <div class="ev-info-column">
+            <div class="pot-display-panel">
+              <div class="pot-stat">
+                <span class="label">POTE ATUAL</span>
+                <span class="val" id="t3-pot-size">$100</span>
+              </div>
+              <div class="pot-divider">VS</div>
+              <div class="pot-stat">
+                <span class="label">CALL NECESSÁRIO</span>
+                <span class="val text-danger" id="t3-call-size">$25</span>
+              </div>
+            </div>
+
+            <div id="t3-easy-info-box" class="easy-info-card">
+              Sua equidade (probabilidade de vencer) é de: <strong class="text-accent text-lg" id="t3-easy-equity">36%</strong>
+            </div>
+
+            <!-- Mostrar cartas apenas no modo difícil -->
+            <div id="t3-hard-cards-box" class="hidden">
+              <div class="poker-table-view compact">
+                <div class="table-label">Bordo (<span id="t3-stage-badge">FLOP</span>)</div>
+                <div class="cards-row" id="t3-board-cards"></div>
+                <div class="table-label mt-2">Sua Mão</div>
+                <div class="cards-row" id="t3-hero-cards"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ações do usuário -->
+          <div class="ev-action-column">
+            <div class="input-instruction">Dar o Call (Pagar) nesta situação é lucrativo (+EV) ou gera prejuízo (-EV) a longo prazo?</div>
+            <div class="ev-btn-row">
+              <button class="btn btn-ev btn-ev-plus" id="t3-btn-plus">+EV (Pagar)</button>
+              <button class="btn btn-ev btn-ev-minus" id="t3-btn-minus">-EV (Desistir)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="feedback-card hidden" id="t3-feedback">
+          <div class="feedback-status">
+            <span class="icon"></span>
+            <span class="title"></span>
+          </div>
+          <div class="feedback-explanation"></div>
+          <button class="btn btn-primary mt-4" id="t3-next-btn">Próxima Situação</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TREINAMENTO 4: TEXTURA DO BORDO -->
+    <section class="spa-section" id="sec-training-4">
+      <div class="card-panel game-panel">
+        <div class="panel-header">
+          <h2>Classificador de Texturas</h2>
+          <span class="game-stage-badge" id="t4-stage-badge">FLOP</span>
+        </div>
+
+        <div class="poker-table-view">
+          <div class="table-label">Bordo (Mesa)</div>
+          <div class="cards-row" id="t4-board-cards">
+            <!-- Dinâmico -->
+          </div>
+        </div>
+
+        <div class="game-action-panel mt-4">
+          <div class="input-instruction">Classifique a textura desta mesa marcando as caixas correspondentes:</div>
+
+          <div class="texture-selector-grid">
+            <div class="texture-group">
+              <span class="group-title">Conectividade:</span>
+              <div class="toggle-btn-group">
+                <input type="radio" name="texture-connect" id="t4-rad-dry" value="dry" checked>
+                <label for="t4-rad-dry">Seco (Dry)</label>
+                
+                <input type="radio" name="texture-connect" id="t4-rad-wet" value="wet">
+                <label for="t4-rad-wet">Molhado / Conectado (Wet)</label>
+              </div>
+            </div>
+
+            <div class="texture-group">
+              <span class="group-title">Pares:</span>
+              <div class="toggle-btn-group">
+                <input type="radio" name="texture-pair" id="t4-rad-unpaired" value="unpaired" checked>
+                <label for="t4-rad-unpaired">Não Pareado</label>
+                
+                <input type="radio" name="texture-pair" id="t4-rad-paired" value="paired">
+                <label for="t4-rad-paired">Pareado (Paired)</label>
+              </div>
+            </div>
+
+            <div class="texture-group">
+              <span class="group-title">Naipes:</span>
+              <div class="toggle-btn-group">
+                <input type="radio" name="texture-suits" id="t4-rad-rainbow" value="rainbow" checked>
+                <label for="t4-rad-rainbow">Arco-Íris (Rainbow)</label>
+                
+                <input type="radio" name="texture-suits" id="t4-rad-twotone" value="twotone">
+                <label for="t4-rad-twotone">Bicolor (Two-tone)</label>
+
+                <input type="radio" name="texture-suits" id="t4-rad-monotone" value="monotone">
+                <label for="t4-rad-monotone">Monocromático (Monotone)</label>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary mt-4 w-full" id="t4-check-btn">Avaliar Textura</button>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="feedback-card hidden" id="t4-feedback">
+          <div class="feedback-status">
+            <span class="icon"></span>
+            <span class="title"></span>
+          </div>
+          <div class="feedback-explanation"></div>
+          <button class="btn btn-primary mt-4" id="t4-next-btn">Próximo Bordo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TREINAMENTO 5: CBET (CONTINUATION BET) -->
+    <section class="spa-section" id="sec-training-5">
+      <div class="card-panel game-panel">
+        <div class="panel-header">
+          <h2>Treinador de CBET</h2>
+          <span class="game-stage-badge">FLOP</span>
+        </div>
+
+        <div class="cbet-layout">
+          <!-- Detalhes do Cenário -->
+          <div class="cbet-scenario-desc">
+            <div class="scenario-badge">Hero foi o Agressor Pré-Flop</div>
+            <p id="t5-context-text">Você aumentou do UTG pré-flop, e apenas o Big Blind pagou. O Flop traz um Ás seco.</p>
+          </div>
+
+          <div class="poker-table-view compact">
+            <div class="table-label">Bordo</div>
+            <div class="cards-row" id="t5-board-cards"></div>
+            <div class="table-label mt-2">Sua Mão (Hero)</div>
+            <div class="cards-row" id="t5-hero-cards"></div>
+          </div>
+
+          <!-- Opções de Aposta -->
+          <div class="cbet-options-container">
+            <div class="input-instruction text-center mb-4">Escolha a sua ação ideal de Cbet para esse cenário:</div>
+            <div class="cbet-options-grid" id="t5-options-container">
+              <!-- Dinâmico com botões de rádio estilizados -->
+            </div>
+            <button class="btn btn-primary mt-4 w-full" id="t5-check-btn">Confirmar Ação</button>
+          </div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div class="feedback-card hidden" id="t5-feedback">
+          <div class="feedback-status">
+            <span class="icon"></span>
+            <span class="title"></span>
+          </div>
+          <div class="feedback-explanation"></div>
+          <button class="btn btn-primary mt-4" id="t5-next-btn">Próximo Cenário</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p>PokerAcademy &copy; 2026 - Desenvolvido para Estudos de Poker de Iniciantes. Domine a matemática do jogo.</p>
     </footer>
-  </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="poker-engine.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
